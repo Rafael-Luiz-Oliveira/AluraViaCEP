@@ -1,24 +1,55 @@
+import Consulta.ConsultaViaCEP;
+
 import java.io.IOException;
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
+import java.sql.SQLOutput;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) throws IOException, InterruptedException {
         Scanner scanner = new Scanner(System.in);
+        ConsultaViaCEP consulta = new ConsultaViaCEP();
 
-        System.out.print("Digite um CEP: ");
-        String userResponse = scanner.nextLine();
+        Menu();
+        int escolha = scanner.nextInt();
+        scanner.nextLine();
 
-        String endereco = "https://viacep.com.br/ws/" + userResponse + "/json/";
-        HttpClient client = HttpClient.newHttpClient();
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(endereco))
-                .build();
-        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-        String json = response.body();
-        System.out.println(json);
+        switch (escolha){
+            case 1: {
+                System.out.print("Digite o CEP: ");
+                String userResponse = scanner.nextLine();
+                String resposta = consulta.buscaCEP(userResponse);
+                System.out.println(resposta);
+                break;
+            }
+            case 2: {
+                int escolhaCase2 = 1;
+                while (escolhaCase2 == 1) {
+                    System.out.print("Digite o CEP: ");
+                    String userResponse = scanner.nextLine();
+
+                    String resposta = consulta.buscaCEP(userResponse);
+                    System.out.println(resposta);
+
+                    System.out.print("Digite 1 para continuar ou 0 para sair: ");
+                    if (scanner.hasNextInt()) {
+                        escolhaCase2 = scanner.nextInt();
+                        scanner.nextLine();
+                    } else {
+                        System.out.println("Entrada inválida. Encerrando.");
+                        escolhaCase2 = 0;
+                        scanner.nextLine();
+                    }
+                }
+                break;
+            }
+        }
+        System.out.println("O programa terminou corretamente");
+    }
+    public static void Menu() {
+        System.out.println("=============MENU=============");
+        System.out.println("01 - Consultar um CEP");
+        System.out.println("02 - Consultar multiplos CEP");
+        System.out.println("03 - Sair");
+        System.out.print("Escolha uma Opção: ");
     }
 }
