@@ -1,7 +1,5 @@
 import Consulta.ConsultaViaCEP;
-
 import java.io.IOException;
-import java.sql.SQLOutput;
 import java.util.Scanner;
 
 public class Main {
@@ -17,7 +15,7 @@ public class Main {
             case 1: {
                 System.out.print("Digite o CEP: ");
                 String userResponse = scanner.nextLine();
-                String resposta = consulta.buscaCEP(userResponse);
+                String resposta = String.valueOf(consulta.buscaCEP(userResponse));
                 System.out.println(resposta);
                 break;
             }
@@ -27,7 +25,7 @@ public class Main {
                     System.out.print("Digite o CEP: ");
                     String userResponse = scanner.nextLine();
 
-                    String resposta = consulta.buscaCEP(userResponse);
+                    String resposta = String.valueOf(consulta.buscaCEP(userResponse));
                     System.out.println(resposta);
 
                     System.out.print("Digite 1 para continuar ou 0 para sair: ");
